@@ -41,7 +41,6 @@ const checkPalindrome = (arr: number[]): boolean => {
 
 // Solutions of common Problem 4 (Rotate a matrix 90 degrees clockwise)
 
-// ✅ FIXED
 const rotateMat90 = (matrix: number[][]): void => {
     const n = matrix.length;
 
