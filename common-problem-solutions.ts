@@ -1,55 +1,3 @@
-/*
-
-Remove duplicates from a string
-Write a function to remove duplicate characters from a string while maintaining order.
-
-Find the longest increasing subsequence
-Given an array of numbers, find the length of the longest strictly increasing subsequence.
-
-Count the number of vowels in a string
-Write a function to count all vowels (a, e, i, o, u) in a given string.
-
-Find the majority element in an array
-Given an array, find the element that appears more than n/2 times, if it exists.
-
-Rotate a string by k positions
-Write a function to rotate a string to the right by k positions.
-Example: "hello", k=2 → "lohel"
-
-Find the missing elements in a consecutive sequence
-Given an unsorted array of numbers that should form a consecutive sequence, return all missing numbers.
-
-Rotate an array by k positions
-Write a function to rotate an array to the right by k positions without using built-in rotate functions.
-
-Find the missing number in an array
-Given an array of numbers from 1 to n with one number missing, find the missing number efficiently.
-
-Merge two sorted arrays
-Write a function to merge two sorted arrays into one sorted array without using sort().
-
-Find the longest substring without repeating characters
-Given a string, find the length of the longest substring that contains no repeated characters.
-
-Check if two arrays are equal
-Write a function to check whether two arrays contain the same elements, regardless of order.
-
-Move all zeros to the end of an array
-Given an array, move all zeros to the end while maintaining the order of non-zero elements.
-
-Implement your own map() function
-Write a custom map() function that works like the built-in array map method.
-
-Find the intersection of two arrays
-Write a function that returns the common elements between two arrays.
-
-Find the first non-repeating character in a string
-Given a string, return the first character that does not repeat.
-
-Check if a number is a perfect square without using Math.sqrt()
-Write a function to determine if a number is a perfect square using loops or binary search.
-
-*/
 
 // Solutions of common Problem 1 (Reverse words in a sentence)
 
@@ -93,24 +41,26 @@ const checkPalindrome = (arr: number[]): boolean => {
 
 // Solutions of common Problem 4 (Rotate a matrix 90 degrees clockwise)
 
+// ✅ FIXED
 const rotateMat90 = (matrix: number[][]): void => {
-  const n = matrix.length;
+    const n = matrix.length;
 
-  for (let i = 0; i < n; i++) {
-    for (let j = i + 1; j < n; j++) {
-      [matrix[i][j], (matrix[j][i] = matrix[j][i]), matrix[i][j]];
+    for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+            [matrix[i][j], matrix[j][i]] = [matrix[j][i], matrix[i][j]]; 
+        }
     }
-  }
-  for (let i = 0; i < n; i++) {
-    matrix[i].reverse();
-  }
+
+    for (let i = 0; i < n; i++) {
+        matrix[i].reverse();
+    }
 };
 
 // Solutions of common Problem 5 (Remove duplicates from a string)
 
 const removeDuplicates =(str : string):string=>{
 const seen =new Set<string>()
-let removedDuplicates=" "
+let removedDuplicates=""
 
 for(const char of str){
   if(!seen.has(char)){
