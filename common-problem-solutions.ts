@@ -305,6 +305,3 @@ const checkPerfectSquare = (n: number): boolean => {
 
     return false;
 };
-
-
-
